@@ -1,0 +1,24 @@
+target-version = "py310"
+line-length = 100
+indent-width = 4
+extend-exclude = ["examples/before.py", "tests/fixtures/input.py"]
+
+[lint]
+select = ["I"]
+
+[lint.isort]
+# Ruff format accepts one or two blank lines after imports. The isort fix makes
+# the preset deterministic by requiring two.
+lines-after-imports = 2
+
+[format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "lf"
+skip-magic-trailing-comma = false
+docstring-code-format = true
+docstring-code-line-length = "dynamic"
+# Required for Ruff's fluent-chain style (the value before the first dot is
+# placed on its own line). Preview formatting may change between Ruff releases,
+# so tests pin the Ruff version.
+preview = true
