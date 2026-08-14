@@ -1,0 +1,3 @@
+# Repository-local wrapper around the distributable preset.
+extend = "ruff.toml"
+extend-exclude = ["examples/before.py", "tests/fixtures/input.py"]

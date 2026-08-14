@@ -130,9 +130,11 @@ byte-for-byte with `expected.py` using `cmp`. If
 they differ, it prints a unified `diff`. It then runs `ruff format --check` on
 `examples/after.py` and the expected output. This verifies that Ruff preserves
 the documented preferred example and that the golden output is idempotent. The
-script never modifies the checked-in fixtures. The preset excludes
-`tests/fixtures/input.py` and `examples/before.py` so running `ruff format .`
-does not destroy the intentionally unformatted input and comparison example.
+script never modifies the checked-in fixtures. This repository's local
+`.ruff.toml` extends the distributable preset and excludes `input.py` and
+`before.py`, so running `ruff format .` does not destroy intentionally
+unformatted test and comparison inputs. Consumers only need to copy
+`ruff.toml`; the local wrapper is not part of the preset.
 
 The golden fixture covers whitespace and quote normalization, compact
 expressions, `with_columns`, `group_by`/`agg`, joins, conditional expressions,
